@@ -1,26 +1,33 @@
 {
-  "name": "site-qa",
-  "private": true,
+  "name": "website-full-test",
+  "version": "0.2.0",
+  "description": "Website full-suite testing skill for DeepSeek Harness and any other agent host",
   "type": "module",
-  "version": "1.0.0",
-  "description": "零框架站点测试执行器：侦察、功能、接口/安全、性能、UI、兼容、异常、埋点、回归。",
-  "engines": { "node": ">=18.17" },
-  "scripts": {
-    "doctor": "node doctor.mjs",
-    "recon": "node suites/00-recon.mjs",
-    "func": "node suites/10-func.mjs",
-    "api": "node suites/20-api.mjs",
-    "perf": "node suites/30-perf.mjs",
-    "ui": "node suites/40-ui.mjs",
-    "compat": "node suites/50-compat.mjs",
-    "exception": "node suites/60-exception.mjs",
-    "tracking": "node suites/70-tracking.mjs",
-    "regression": "node suites/80-regression.mjs",
-    "fallback": "node suites/90-fallback.mjs",
-    "all": "node run-all.mjs",
-    "report": "node report-build.mjs"
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
   },
-  "optionalDependencies": {
-    "playwright": "^1.56.1"
+  "files": [
+    "index.js",
+    "cordis.patch.yaml",
+    "skills",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "skill",
+    "testing",
+    "qa"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yaml"
+    }
   }
 }
