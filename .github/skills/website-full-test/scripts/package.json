@@ -1,0 +1,27 @@
+{
+  "name": "site-qa",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Zero-framework site QA harness: recon, functional, API/security, performance, UI, compat, exception, tracking, regression.",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "doctor": "node doctor.mjs",
+    "recon": "node suites/00-recon.mjs",
+    "func": "node suites/10-func.mjs",
+    "api": "node suites/20-api.mjs",
+    "perf": "node suites/30-perf.mjs",
+    "ui": "node suites/40-ui.mjs",
+    "compat": "node suites/50-compat.mjs",
+    "exception": "node suites/60-exception.mjs",
+    "tracking": "node suites/70-tracking.mjs",
+    "regression": "node suites/80-regression.mjs",
+    "fallback": "node suites/90-fallback.mjs",
+    "all": "node run-all.mjs",
+    "report": "node report-build.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.56.1"
+  },
+  "optionalDependencies": {}
+}
