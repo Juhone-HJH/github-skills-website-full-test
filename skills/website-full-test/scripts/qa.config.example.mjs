@@ -9,7 +9,7 @@ export default {
     apiBaseUrl: '',                      // 前后端分离时填；同源留空
   },
 
-  env: 'staging',        // production | staging | local
+  env: 'production',     // production | staging | local。默认按生产处理：强度自动锁 readonly，除非显式 allowProductionWrite: true
   intensity: 'standard', // readonly | standard | maximum
 
   // 至少 2 个角色；没账号就留空（只测游客态，报告标注覆盖缺口）
@@ -37,6 +37,15 @@ export default {
     ],
     forms: [
       // { path: '/contact', selector: 'form#contact', required: ['email', 'message'] },
+    ],
+        // 原生弹窗：必须给 clickText（避免误点删除/提交类按钮），action 默认 dismiss
+    dialogs: [
+      // { path: '/items', clickText: '删除', action: 'dismiss', severity: 'P2' },
+      // { path: '/items', clickText: '确认', action: 'accept' },
+    ],
+    // 文件上传：会落盘，需要 L2+ 且（非生产 或 allowProductionWrite: true）
+    uploads: [
+      // { path: '/profile', selector: 'input[type="file"]', submitText: '上传' },
     ],
     api: [
       // { method: 'GET', path: '/api/health', expect: 200 },
