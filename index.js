@@ -52,6 +52,7 @@ async function discover() {
       candidate: {
         name: frontmatter.name,
         description: frontmatter.description,
+        ...(frontmatter.whenToUse ? { whenToUse: frontmatter.whenToUse } : {}),
         invocation: { modelInvocable: true, userInvocable: true },
         provider: PROVIDER_NAME,
         source: "bundled",
