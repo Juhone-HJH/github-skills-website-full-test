@@ -134,3 +134,5 @@ qa-YYYYMMDD/
 | `references/triage.md` | FAIL 定性、怀疑误报时 |
 | `references/report-template.md` | 写 `report.md` 时 |
 | `scripts/` | 可运行资产，复制到产出目录后使用 |
+
+---
