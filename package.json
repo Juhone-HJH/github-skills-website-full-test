@@ -1,10 +1,15 @@
 {
   "name": "website-full-test",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "description": "Website full-suite testing skill for DeepSeek Harness and any other agent host",
   "type": "module",
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yaml"
-    }
-  }
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "cordis.patch.yaml", "skills", "README.md", "LICENSE"],
+  "keywords": ["dsh-plugin", "dsh-bundle", "skill", "testing", "qa"],
+  "license": "MIT",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yaml" } }
 }
