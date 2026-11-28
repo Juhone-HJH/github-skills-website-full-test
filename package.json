@@ -30,4 +30,11 @@
       "patch": "./cordis.patch.yaml"
     }
   }
+    "engines": {
+    "node": ">=18.17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Juhone-HJH/github-skills-website-full-test.git"
+  },
 }
