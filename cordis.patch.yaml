@@ -1,4 +1,6 @@
-- id: skill.website-full-test
-  type: skill
-  config:
-    path: ./skills/website-full-test
+# Mount this bundle's own skill provider. `./index.js` is anchored beside this patch
+# file, so the row resolves to the installed package on any machine; the provider
+# discovers every `skills/<name>/SKILL.md` next to it through import.meta.url.
+- insert:
+    - id: website-full-test
+      name: ./index.js
