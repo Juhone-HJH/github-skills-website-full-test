@@ -1,0 +1,4 @@
+- id: skill.website-full-test
+  type: skill
+  config:
+    path: ./skills/website-full-test
