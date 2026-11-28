@@ -1,0 +1,17 @@
+# 测试产物
+cases/
+shots/
+qa-*/
+qa-upload-*.txt
+report-draft.md
+summary.json
+
+# 配置含账号口令，不要提交
+qa.config.mjs
+
+# 依赖
+node_modules/
+
+# 截图/临时证据（icon.svg 需要保留）
+*.png
+!icon.svg
