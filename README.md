@@ -80,6 +80,7 @@ node report-build.mjs                           # 生成 report-draft.md
 - **对比度**：按计算色值判定，忽略背景图与渐变，可能漏报；字体渲染跨机器有差异。
 - **性能**：在 localhost / 内网采集，不能外推公网生产。
 - **兼容性**：Firefox 不支持 `isMobile`，移动视口自动降级为 viewport + hasTouch，报告需注明。
+- **兼容性引擎**：默认 `engines: ['chromium','msedge','chrome','firefox']`，其中 `msedge` / `chrome` 走本机渠道，非 Windows 或 CI 环境会失败——改成 `['chromium','firefox']`。
 - **无 Node 环境**：脚本跑不了，只能用 curl / PowerShell 做接口层，或按 `references/checklist.md` 人工执行。
 - **回归**：只复跑 `regressions.json` 的结构化用例，前序失败项需人工定性后补入。
 
@@ -110,3 +111,6 @@ node report-build.mjs                           # 生成 report-draft.md
   发布出去的包必然扫不到；用绝对路径则不可移植。所以这里是自带 provider + `import.meta.url`。
 - 技能 frontmatter 只认 `name` / `description` / `whenToUse` / `metadata` / `disable-model-invocation` / `user-invocable`，
   `title`、`version` 会被忽略（留着当文档可以）。
+- 版本号有三个，含义不同：`package.json` 是插件/发布版本（0.2.x），`SKILL.md` 的 `version` 与
+  `scripts/lib/config.mjs` 的 `SKILL_VERSION` 是技能内容版本（1.2.0，会写进每份报告的 `skillVersion` 字段）。
+  改技能内容时同步后两者，别跟包版本混用。
