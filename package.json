@@ -8,8 +8,26 @@
     ".": "./index.js",
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "cordis.patch.yaml", "skills", "README.md", "LICENSE"],
-  "keywords": ["dsh-plugin", "dsh-bundle", "skill", "testing", "qa"],
+  "files": [
+    "index.js",
+    "cordis.patch.yaml",
+    "skills",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "skill",
+    "testing",
+    "qa"
+  ],
   "license": "MIT",
-  "dsh": { "bundle": { "patch": "./cordis.patch.yaml" } }
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yaml"
+    }
+  }
 }
