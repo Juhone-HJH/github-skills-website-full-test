@@ -3,7 +3,7 @@ name: website-full-test
 title: 网站-完整测试
 description: 对网站做全量测试并产出可交付报告——功能（跳转/表单/接口/弹窗/权限）、兼容（Chrome/Edge/Firefox × 多分辨率 × 移动端）、UI 与设计稿一致性、性能与并发、安全（SQLi/XSS/越权/敏感信息泄露）、异常
 whenToUse: 用户给出站点地址、源码目录或 SSH 访问方式，并要求整体测试、验收、体检、回归或出报告时。单功能点调试、纯代码审查不要用。
-version: 0.1.0
+version: 1.2.0
 ---
 
 
