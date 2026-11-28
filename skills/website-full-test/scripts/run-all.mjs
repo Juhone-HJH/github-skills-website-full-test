@@ -1,6 +1,6 @@
 /**
- * 顺序执行全部套件并汇总。
- * 用法：node run-all.mjs [--only 10,20,30] [--keep-going]
+ * 用法：node run-all.mjs [--only 10,20,30] [--stop-on-fail]
+ * 默认跑完全部套件（测试报告需要完整覆盖）；加 --stop-on-fail 才会在第一个非零退出的套件后中止。
  * 在 qa-<date> 目录内运行（套件按 cwd 读取 qa.config.mjs）。
  */
 import { spawnSync } from 'node:child_process';
@@ -15,6 +15,7 @@ const ORDER = ['00-recon', '10-func', '20-api', '30-perf', '40-ui', '50-compat',
 const args = process.argv.slice(2);
 const onlyArg = args.find((a) => a.startsWith('--only'));
 const only = onlyArg ? onlyArg.split('=')[1]?.split(',') ?? args[args.indexOf(onlyArg) + 1]?.split(',') : null;
+const stopOnFail = args.includes('--stop-on-fail');
 
 const all = readdirSync(path.join(here, 'suites')).filter((f) => f.endsWith('.mjs')).sort();
 const ordered = [
@@ -34,6 +35,10 @@ for (const file of plan) {
   console.log(`\n>>> ${file}`);
   const r = spawnSync(process.execPath, [path.join(here, 'suites', file)], { stdio: 'inherit' });
   results.push({ suite: file.replace(/\.mjs$/, ''), exitCode: r.status ?? 1, ms: Date.now() - started });
+  if (stopOnFail && (r.status ?? 1) !== 0) {
+    console.log(`\n--stop-on-fail：${file} 返回非零，跳过剩余 ${plan.length - results.length} 个套件`);
+    break;
+  }
 }
 
 // 汇总：只统计本次实际执行过的套件，避免上次遗留的 cases/*.json 混进来
